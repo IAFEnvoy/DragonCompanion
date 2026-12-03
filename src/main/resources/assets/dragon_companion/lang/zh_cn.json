@@ -1,0 +1,22 @@
+{
+  "entity.dragon_companion.fire_dragon_shifter": "化形火龙",
+  "entity.dragon_companion.ice_dragon_shifter": "化形冰龙",
+  "entity.dragon_companion.lightning_dragon_shifter": "化形雷龙",
+  "item.dragon_companion.shapeshift_meal": "化形龙食",
+  "item.dragon_companion.restoration_meal": "还原龙食",
+  "message.dragon_companion.transformation.owner": "只有这条龙的主人才能使用。",
+  "message.dragon_companion.transformation.dismount": "请先让龙和乘客下坐骑。",
+  "message.dragon_companion.transformation.no_original": "这条化形龙没有原龙存档。",
+  "message.dragon_companion.transformation.space": "这里没有足够的空间完成转化。",
+  "message.dragon_companion.transformation.unavailable": "这条龙当前无法完成转化。",
+  "message.dragon_companion.staff.untamed": "这条化形龙还没有主人。可以用创造龙食驯服。",
+  "message.dragon_companion.staff.owner": "只有这条龙的主人才能用驯龙杖发令。",
+  "config.jade.plugin_dragon_companion.dragon_shifter": "化形龙信息",
+  "tooltip.dragon_companion.jade.growth": "%s 阶 · %s 天",
+  "tooltip.dragon_companion.jade.gender": "性别：%s",
+  "tooltip.dragon_companion.jade.hunger": "饥饿：%s / 100",
+  "tooltip.dragon_companion.jade.command": "命令：%s",
+  "tooltip.dragon_companion.jade.stay": "坐下待命",
+  "tooltip.dragon_companion.jade.follow": "跟随主人",
+  "tooltip.dragon_companion.jade.wander": "自由活动"
+}

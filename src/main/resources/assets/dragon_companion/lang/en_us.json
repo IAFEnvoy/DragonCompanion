@@ -1,0 +1,22 @@
+{
+  "entity.dragon_companion.fire_dragon_shifter": "Fire Dragon Shifter",
+  "entity.dragon_companion.ice_dragon_shifter": "Ice Dragon Shifter",
+  "entity.dragon_companion.lightning_dragon_shifter": "Lightning Dragon Shifter",
+  "item.dragon_companion.shapeshift_meal": "Shapeshift Dragon Meal",
+  "item.dragon_companion.restoration_meal": "Restoration Dragon Meal",
+  "message.dragon_companion.transformation.owner": "Only this dragon's owner can use this meal.",
+  "message.dragon_companion.transformation.dismount": "Dismount the dragon and its riders first.",
+  "message.dragon_companion.transformation.no_original": "This shifter has no original dragon data.",
+  "message.dragon_companion.transformation.space": "There is not enough room to transform here.",
+  "message.dragon_companion.transformation.unavailable": "This dragon cannot transform right now.",
+  "message.dragon_companion.staff.untamed": "This shifter has no owner yet. Use a Creative Dragon Meal to tame it.",
+  "message.dragon_companion.staff.owner": "Only this dragon's owner can give it orders with the Dragon Staff.",
+  "config.jade.plugin_dragon_companion.dragon_shifter": "Dragon Shifter Info",
+  "tooltip.dragon_companion.jade.growth": "Stage %s · %s days",
+  "tooltip.dragon_companion.jade.gender": "Sex: %s",
+  "tooltip.dragon_companion.jade.hunger": "Hunger: %s / 100",
+  "tooltip.dragon_companion.jade.command": "Order: %s",
+  "tooltip.dragon_companion.jade.stay": "Stay",
+  "tooltip.dragon_companion.jade.follow": "Follow owner",
+  "tooltip.dragon_companion.jade.wander": "Wander"
+}

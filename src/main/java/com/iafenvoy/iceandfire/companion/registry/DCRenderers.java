@@ -1,0 +1,25 @@
+package com.iafenvoy.iceandfire.companion.registry;
+
+import com.iafenvoy.iceandfire.companion.model.DragonShifterModel;
+import com.iafenvoy.iceandfire.companion.entity.DragonShifterEntity;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
+
+@EventBusSubscriber(Dist.CLIENT)
+public final class DCRenderers {
+    @SubscribeEvent
+    public static void register(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(DCEntities.FIRE.get(), DCRenderers::create);
+        event.registerEntityRenderer(DCEntities.ICE.get(), DCRenderers::create);
+        event.registerEntityRenderer(DCEntities.LIGHTNING.get(), DCRenderers::create);
+    }
+
+    private static <T extends DragonShifterEntity> GeoEntityRenderer<T> create(EntityRendererProvider.Context context) {
+        // The humanoid body is 32 model units tall. GeckoLib also applies the entity's stage scale.
+        return new GeoEntityRenderer<T>(context, new DragonShifterModel<>(context.getModelSet())).withScale(0.5F);
+    }
+}
