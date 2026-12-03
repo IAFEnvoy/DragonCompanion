@@ -9,7 +9,7 @@ displayName="${mod_name}" #mandatory
 logoFile="logo.png"
 authors="IAFEnvoy"
 description='''
-Example mod description.
+Transform your dragons to human form and become your companions.
 '''
 
 [[mixins]]

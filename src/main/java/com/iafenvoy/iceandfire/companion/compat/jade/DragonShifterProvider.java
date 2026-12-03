@@ -31,7 +31,7 @@ enum DragonShifterProvider implements IEntityComponentProvider, IServerDataProvi
     public void appendServerData(CompoundTag data, EntityAccessor accessor) {
         if (!(accessor.getEntity() instanceof DragonShifterEntity dragon)) return;
         CompoundTag info = new CompoundTag();
-        dragon.getDragonHunger().ifPresent(hunger -> info.putInt(HUNGER, hunger));
+        info.putInt(HUNGER, dragon.getDragonHunger());
         if (dragon.isTame()) info.putInt(COMMAND, dragon.getDragonCommand());
         if (!info.isEmpty()) data.put(DATA_KEY, info);
     }

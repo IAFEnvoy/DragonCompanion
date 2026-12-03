@@ -1,16 +1,23 @@
 package com.iafenvoy.iceandfire.companion.registry;
 
-import com.iafenvoy.iceandfire.companion.model.DragonShifterModel;
 import com.iafenvoy.iceandfire.companion.entity.DragonShifterEntity;
+import com.iafenvoy.iceandfire.companion.render.DragonShifterModel;
+import com.iafenvoy.iceandfire.companion.screen.DragonShifterScreen;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @EventBusSubscriber(Dist.CLIENT)
 public final class DCRenderers {
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(DCMenus.DRAGON_SHIFTER.get(), DragonShifterScreen::new);
+    }
+
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(DCEntities.FIRE.get(), DCRenderers::create);

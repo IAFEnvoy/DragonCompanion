@@ -543,7 +543,8 @@
         }
       }
     },
-    "animation.dragon_shifter.sit_breath": {
+    "animation.dragon_shifter.sit_breath_body": {
+      "loop": true,
       "animation_length": 1.8,
       "bones": {
         "root": {
@@ -954,7 +955,13 @@
               ]
             }
           }
-        },
+        }
+      }
+    },
+    "animation.dragon_shifter.breath_face": {
+      "loop": true,
+      "animation_length": 1.8,
+      "bones": {
         "mouth": {
           "position": {
             "0.0": {

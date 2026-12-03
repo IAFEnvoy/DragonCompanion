@@ -2,7 +2,12 @@
   "required": true,
   "package": "com.iafenvoy.iceandfire.companion.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "AnimalAccessor",
+    "DragonForgeInputMixin",
+    "DragonHornItemMixin",
+    "DragonSummoningMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

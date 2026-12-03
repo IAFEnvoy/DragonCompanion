@@ -1,4 +1,4 @@
-package com.iafenvoy.iceandfire.companion.model;
+package com.iafenvoy.iceandfire.companion.render;
 
 import com.iafenvoy.iceandfire.companion.DragonCompanion;
 import com.iafenvoy.iceandfire.companion.animation.DragonShifter;
@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import software.bernie.geckolib.animation.AnimationProcessor;
 import software.bernie.geckolib.animation.AnimationState;
@@ -26,9 +27,7 @@ import java.util.function.BiFunction;
 
 public class DragonShifterModel<T extends LivingEntity & DragonShifter> extends GeoModel<T> {
     private static final ResourceLocation MODEL = resource("geo/dragon_shifter.geo.json");
-    private static final BiFunction<DragonColor, Boolean, ResourceLocation> SKINS = Util.memoize(
-            (color, male) -> resource("textures/entity/dragon_shifter/" + color.getName()
-                    + (male ? "_male.png" : "_female.png")));
+    private static final BiFunction<DragonColor, Boolean, ResourceLocation> SKINS = Util.memoize((color, male) -> resource("textures/entity/dragon_shifter/" + color.getName() + (male ? "_male.png" : "_female.png")));
     private static final ResourceLocation ANIMATIONS = resource("animations/dragon_shifter.animation.json");
     private final ModelPart playerRoot;
     private final PlayerModel<T> player;
@@ -65,10 +64,16 @@ public class DragonShifterModel<T extends LivingEntity & DragonShifter> extends 
         bones.getBone("ice_horns").setHidden(type != IafDragonTypes.ICE);
         bones.getBone("lightning_horns").setHidden(type != IafDragonTypes.LIGHTNING);
 
-        if (entity.getShifterPosture() != DragonShifter.Posture.STANDING)
-            return;
-
+        DragonShifter.Posture posture = entity.getShifterPosture();
+        if (posture == DragonShifter.Posture.SLEEPING) return;
         EntityModelData view = state.getData(DataTickets.ENTITY_MODEL_DATA);
+        if (posture == DragonShifter.Posture.SITTING) {
+            if (entity.isBreathing()) {
+                GeoBone head = bones.getBone("head");
+                head.setRotX(head.getRotX() + Mth.clamp(view.headPitch(), -50F, 50F) * Mth.DEG_TO_RAD);
+            }
+            return;
+        }
         float partial = state.getPartialTick();
         float stride = state.getLimbSwing();
         float speed = state.getLimbSwingAmount();

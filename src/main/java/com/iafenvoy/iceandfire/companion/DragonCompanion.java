@@ -2,6 +2,7 @@ package com.iafenvoy.iceandfire.companion;
 
 import com.iafenvoy.iceandfire.companion.registry.DCEntities;
 import com.iafenvoy.iceandfire.companion.registry.DCItems;
+import com.iafenvoy.iceandfire.companion.registry.DCMenus;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -13,7 +14,8 @@ public class DragonCompanion {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public DragonCompanion(IEventBus bus) {
-        DCEntities.register(bus);
-        DCItems.register(bus);
+        DCEntities.REGISTRY.register(bus);
+        DCItems.REGISTRY.register(bus);
+        DCMenus.REGISTRY.register(bus);
     }
 }

@@ -3,7 +3,7 @@ package com.iafenvoy.iceandfire.companion.entity;
 import com.iafenvoy.iceandfire.companion.DragonCompanion;
 import com.iafenvoy.iceandfire.companion.animation.DragonShifter.Posture;
 import com.iafenvoy.iceandfire.companion.registry.DCEntities;
-import com.iafenvoy.iceandfire.companion.registry.DCItems;
+import com.iafenvoy.iceandfire.companion.registry.tag.DCItemTags;
 import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
 import com.iafenvoy.iceandfire.entity.DragonPartEntity;
 import com.mojang.serialization.Dynamic;
@@ -39,8 +39,8 @@ public final class DragonTransformation {
         if (target instanceof DragonPartEntity part) target = part.getParent();
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
-        boolean toHumanoid = target instanceof DragonBaseEntity && stack.is(DCItems.SHAPESHIFT_ITEMS);
-        boolean toDragon = target instanceof DragonShifterEntity && stack.is(DCItems.RESTORATION_ITEMS);
+        boolean toHumanoid = target instanceof DragonBaseEntity && stack.is(DCItemTags.SHAPESHIFT_ITEMS);
+        boolean toDragon = target instanceof DragonShifterEntity && stack.is(DCItemTags.RESTORATION_ITEMS);
         if (player.isSpectator() || (!toHumanoid && !toDragon)) return;
 
         event.setCanceled(true);
@@ -91,8 +91,13 @@ public final class DragonTransformation {
             dragon.setGender(shifter.isMale());
             dragon.setTame(shifter.isTame(), false);
             dragon.setOwnerUUID(shifter.getOwnerUUID());
+            dragon.setAgeInDays(shifter.getDragonAgeInDays());
+            dragon.setHunger(shifter.getDragonHunger());
+            dragon.refreshDirtyAttributes();
+            shifter.copyDragonInventory(dragon);
         }
         prepareRestoredDragon(shifter, dragon);
+        dragon.setCrystalBound(false);
         copyPlacement(shifter, dragon);
         dragon.setInSittingPose(false);
         dragon.setHealth(0);
@@ -130,6 +135,7 @@ public final class DragonTransformation {
 
     private static void prepareRestoredDragon(DragonShifterEntity shifter, DragonBaseEntity dragon) {
         DragonShifterEntity.copyCombatAttributes(shifter, dragon);
+        shifter.restoreForgeSpeed(dragon);
         dragon.setFlying(false);
         dragon.setHovering(false);
         dragon.setBreathingFire(false);
@@ -158,6 +164,7 @@ public final class DragonTransformation {
         // Keep both the item and the source if a mod cancels the replacement's spawn.
         if (!level.addFreshEntity(replacement)) return fail(player, "unavailable");
         source.discard();
+        if (replacement instanceof DragonShifterEntity shifter) DragonShifterTravel.rememberPosition(shifter);
         stack.consume(1, player);
         return InteractionResult.CONSUME;
     }
