@@ -188,9 +188,9 @@ public final class DragonShifterBreathGoal extends Goal {
     }
 
     private Vec3 origin() {
-        // The model's breath_origin pivot is 25.4 px high, and sitting lowers the root by 8.92 px.
-        double height = this.shifter.getShifterPosture() == Posture.SITTING ? 16.48 : 25.4;
-        return new Vec3(this.shifter.getX(), this.shifter.getY(height / 32), this.shifter.getZ());
+        // dragon_girl breath_origin pivot is 29.9 px high (~38.6 px total); sitting lowers MAllBody by 16 px.
+        double height = this.shifter.getShifterPosture() == Posture.SITTING ? 13.9 : 29.9;
+        return new Vec3(this.shifter.getX(), this.shifter.getY(height / 38.6), this.shifter.getZ());
     }
 
     private Vec3 aimAt(LivingEntity target) {

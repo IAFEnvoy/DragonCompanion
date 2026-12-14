@@ -26,7 +26,7 @@ public final class DCRenderers {
     }
 
     private static <T extends DragonShifterEntity> GeoEntityRenderer<T> create(EntityRendererProvider.Context context) {
-        // The humanoid body is 32 model units tall. GeckoLib also applies the entity's stage scale.
-        return new GeoEntityRenderer<T>(context, new DragonShifterModel<>(context.getModelSet())).withScale(0.5F);
+        // dragon_girl is ~38.6 model units tall vs 32 previously; 0.42F keeps in-world height consistent.
+        return new GeoEntityRenderer<T>(context, new DragonShifterModel<>(context.getModelSet())).withScale(0.42F);
     }
 }

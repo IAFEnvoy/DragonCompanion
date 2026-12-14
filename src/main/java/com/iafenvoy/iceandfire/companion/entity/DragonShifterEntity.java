@@ -296,6 +296,11 @@ public abstract class DragonShifterEntity extends TamableAnimal implements Drago
         return this.entityData.get(BREATHING);
     }
 
+    @Override
+    public boolean isSwingingArm() {
+        return this.swinging;
+    }
+
     public void setBreathing(boolean breathing) {
         this.entityData.set(BREATHING, breathing);
     }
