@@ -59,9 +59,7 @@ public class DragonShifterModel<T extends LivingEntity & DragonShifter> extends 
 
         float pitch = Mth.clamp(view.headPitch(), -50F, 50F) * Mth.DEG_TO_RAD;
         if (posture == DragonShifter.Posture.SITTING) {
-            if (entity.isBreathing()) {
-                head.setRotX(head.getRotX() + pitch);
-            }
+            head.setRotX(entity.isBreathing() ? pitch : 0F);
             return;
         }
         float yaw = Mth.clamp(view.netHeadYaw(), -60F, 60F) * Mth.DEG_TO_RAD;

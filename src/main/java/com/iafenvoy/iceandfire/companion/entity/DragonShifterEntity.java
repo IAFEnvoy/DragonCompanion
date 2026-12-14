@@ -190,8 +190,28 @@ public abstract class DragonShifterEntity extends TamableAnimal implements Drago
                 return DragonShifterEntity.this.canWander() && super.canContinueToUse();
             }
         });
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8) {
+            @Override
+            public boolean canUse() {
+                return DragonShifterEntity.this.canLookAround() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return DragonShifterEntity.this.canLookAround() && super.canContinueToUse();
+            }
+        });
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this) {
+            @Override
+            public boolean canUse() {
+                return DragonShifterEntity.this.canLookAround() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return DragonShifterEntity.this.canLookAround() && super.canContinueToUse();
+            }
+        });
         this.targetSelector.addGoal(1, new OwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
@@ -199,6 +219,10 @@ public abstract class DragonShifterEntity extends TamableAnimal implements Drago
 
     private boolean canWalk() {
         return this.command != Command.STAY && this.getShifterPosture() == Posture.STANDING && !this.isBreathing();
+    }
+
+    private boolean canLookAround() {
+        return this.getShifterPosture() != Posture.SLEEPING;
     }
 
     DragonShifterBreathGoal breathGoal() {

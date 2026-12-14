@@ -19,16 +19,13 @@ import java.util.UUID;
 
 @Mixin(DragonSummoning.class)
 public abstract class DragonSummoningMixin {
-    @Redirect(method = {"request", "tick"}, at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/server/level/ServerLevel;getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"))
-    private static Entity dragoncompanion$findShifter(ServerLevel level, UUID id) {
-        return DragonShifterTravel.find(level, id);
+    @Redirect(method = {"request", "tick"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"))
+    private static Entity dragoncompanion$findShifter(ServerLevel level, UUID uniqueId) {
+        return DragonShifterTravel.find(level, uniqueId);
     }
 
     @Inject(method = "summon", at = @At("HEAD"), cancellable = true)
-    private static void dragoncompanion$summonShifter(ServerPlayer player, InteractionHand hand, ItemStack crystal,
-                                                      Entity entity, ServerLevel destination, BlockPos target, float yaw,
-                                                      CallbackInfoReturnable<Boolean> callback) {
+    private static void dragoncompanion$summonShifter(ServerPlayer player, InteractionHand hand, ItemStack crystal, Entity entity, ServerLevel destination, BlockPos target, float yaw, CallbackInfoReturnable<Boolean> callback) {
         if (entity instanceof DragonShifterEntity shifter)
             callback.setReturnValue(DragonShifterTravel.summon(shifter, player, hand, crystal, destination, target, yaw));
     }

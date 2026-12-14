@@ -43,7 +43,7 @@ public interface DragonShifter extends GeoEntity {
 
     @Override
     default void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "posture", 4, state -> switch (this.getShifterPosture()) {
+        controllers.add(new AnimationController<>(this, "posture", 12, state -> switch (this.getShifterPosture()) {
             case SLEEPING -> state.setAndContinue(SLEEP);
             case SITTING -> state.setAndContinue(this.isBreathing() ? SEATED_BREATH_BODY : SIT);
             case STANDING -> state.setAndContinue(state.isMoving() ? WALK : IDLE);
