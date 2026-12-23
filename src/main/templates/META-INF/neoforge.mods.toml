@@ -7,7 +7,7 @@ modId="${mod_id}" #mandatory
 version="${mod_version}" #mandatory
 displayName="${mod_name}" #mandatory
 logoFile="logo.png"
-authors="IAFEnvoy"
+authors="IAFEnvoy, lying_ice"
 description='''
 Transform your dragons to human form and become your companions.
 '''

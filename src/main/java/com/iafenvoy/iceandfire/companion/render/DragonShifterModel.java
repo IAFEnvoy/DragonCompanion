@@ -15,11 +15,17 @@ import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
 public class DragonShifterModel<T extends LivingEntity & DragonShifter> extends GeoModel<T> {
-    private static final ResourceLocation MODEL = resource("geo/dragon_shifter.geo.json");
-    private static final ResourceLocation FIRE_SKIN = resource("textures/entity/dragon_shifter/fire_dragon_girl.png");
-    private static final ResourceLocation ICE_SKIN = resource("textures/entity/dragon_shifter/ice_dragon_girl.png");
-    private static final ResourceLocation LIGHTNING_SKIN = resource("textures/entity/dragon_shifter/lightning_dragon_girl.png");
-    private static final ResourceLocation ANIMATIONS = resource("animations/dragon_shifter.animation.json");
+    private static final ResourceLocation MODEL_FEMALE = resource("geo/dragon_shifter_female.geo.json");
+    private static final ResourceLocation FIRE_SKIN_FEMALE = resource("textures/entity/dragon_shifter/fire_dragon_female.png");
+    private static final ResourceLocation ICE_SKIN_FEMALE = resource("textures/entity/dragon_shifter/ice_dragon_female.png");
+    private static final ResourceLocation LIGHTNING_SKIN_FEMALE = resource("textures/entity/dragon_shifter/lightning_dragon_female.png");
+    private static final ResourceLocation ANIMATIONS_FEMALE = resource("animations/dragon_shifter_female.animation.json");
+
+    private static final ResourceLocation MODEL_MALE = resource("geo/dragon_shifter_male.geo.json");
+    private static final ResourceLocation FIRE_SKIN_MALE = resource("textures/entity/dragon_shifter/fire_dragon_male.png");
+    private static final ResourceLocation ICE_SKIN_MALE = resource("textures/entity/dragon_shifter/ice_dragon_male.png");
+    private static final ResourceLocation LIGHTNING_SKIN_MALE = resource("textures/entity/dragon_shifter/lightning_dragon_male.png");
+    private static final ResourceLocation ANIMATIONS_MALE = resource("animations/dragon_shifter_male.animation.json");
 
     public DragonShifterModel(EntityModelSet models) {
     }
@@ -30,20 +36,20 @@ public class DragonShifterModel<T extends LivingEntity & DragonShifter> extends 
 
     @Override
     public ResourceLocation getModelResource(T entity) {
-        return MODEL;
+        return entity.isMale() ? MODEL_MALE : MODEL_FEMALE;
     }
 
     @Override
     public ResourceLocation getTextureResource(T entity) {
         DragonType type = entity.getShifterColor().getType();
-        if (type == IafDragonTypes.ICE) return ICE_SKIN;
-        if (type == IafDragonTypes.LIGHTNING) return LIGHTNING_SKIN;
-        return FIRE_SKIN;
+        if (type == IafDragonTypes.ICE) return entity.isMale() ? ICE_SKIN_MALE : ICE_SKIN_FEMALE;
+        if (type == IafDragonTypes.LIGHTNING) return entity.isMale() ? LIGHTNING_SKIN_MALE : LIGHTNING_SKIN_FEMALE;
+        return entity.isMale() ? FIRE_SKIN_MALE : FIRE_SKIN_FEMALE;
     }
 
     @Override
     public ResourceLocation getAnimationResource(T entity) {
-        return ANIMATIONS;
+        return entity.isMale() ? ANIMATIONS_MALE : ANIMATIONS_FEMALE;
     }
 
     @Override
